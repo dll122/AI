@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 简答题复习备考工具_在线版_手机版</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1f2937;--muted:#667085;--brand:#4f46e5;--brand2:#0891b2;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--line:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top left,#eef2ff,#f6f7fb 45%,#ecfeff);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{border:0;border-radius:14px;padding:11px 16px;background:var(--brand);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 10px 22px rgba(79,70,229,.18)}button.secondary{background:#ecfeff;color:#0e7490;box-shadow:none}button.ghost{background:#fff;color:#1f2937;border:1px solid var(--line);box-shadow:none}button.danger{background:#fee2e2;color:#991b1b;box-shadow:none}
+.app{max-width:1200px;margin:auto;padding:24px}.hero{display:grid;grid-template-columns:1fr repeat(3,145px);gap:14px;margin-bottom:16px}.title{border-radius:28px;padding:26px;background:linear-gradient(135deg,#4f46e5,#0891b2);color:#fff;box-shadow:0 20px 50px rgba(79,70,229,.22)}h1{font-size:32px;margin:0 0 8px}.title p{margin:0;opacity:.94;line-height:1.6}.stat{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:24px;padding:18px;text-align:center}.stat b{display:block;font-size:30px;color:var(--brand)}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:16px}.panel,.main{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 12px 34px rgba(15,23,42,.06)}.tabs{display:grid;gap:10px}.tab{text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}.tab.active{background:var(--brand);color:#fff}.filters{display:grid;gap:12px;margin-top:16px}.filters label{font-size:13px;color:var(--muted);font-weight:800}.filters select{width:100%;margin-top:5px;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.hidden{display:none!important}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.hint{color:var(--muted);font-size:14px;line-height:1.7}.badge{display:inline-flex;border-radius:999px;background:#eef2ff;color:#3730a3;padding:5px 10px;font-size:12px;font-weight:900}.badge.bad{background:#fee2e2;color:#991b1b}.badge.ok{background:#dcfce7;color:#166534}.badge.warn{background:#fff7ed;color:#9a3412}
+.study-card{min-height:350px;border:2px dashed #c7d2fe;border-radius:28px;background:linear-gradient(180deg,#fff,#f8fbff);display:grid;place-items:center;padding:26px;text-align:left}.question-title{font-size:28px;line-height:1.45;margin:12px 0;font-weight:900}.answer-box{background:#f8fafc;border:1px solid var(--line);border-radius:20px;padding:18px;line-height:1.9}.topic{color:var(--brand2);font-weight:900}
+textarea{width:100%;min-height:150px;border:2px solid #c7d2fe;border-radius:18px;padding:14px;line-height:1.7;background:#fff}.result{border-radius:18px;padding:14px;margin-top:12px}.result.ok{background:#dcfce7;color:#166534}.result.mid{background:#fff7ed;color:#9a3412}.result.bad{background:#fee2e2;color:#991b1b}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip{border-radius:999px;padding:6px 10px;background:#f1f5f9;color:#475569;font-size:13px;font-weight:800}.chip.hit{background:#dcfce7;color:#166534}.chip.miss{background:#fee2e2;color:#991b1b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px}.mini{border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px}.mini b{font-size:17px}.mini small{display:block;color:var(--muted);margin-top:6px;line-height:1.5}
+.cloze-line{font-size:20px;line-height:2}.blank{display:inline-block;min-width:100px;border-bottom:2px solid var(--brand);padding:0 8px;color:var(--brand);font-weight:900}.cloze-input{border:1px solid var(--line);border-radius:12px;padding:9px;margin:4px;min-width:120px}.exam-item{border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;background:#fff}table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}th,td{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}th{background:#f8fafc}.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+
+.app{padding:12px}.hero{display:block}.title{border-radius:22px;padding:20px;margin-bottom:10px}h1{font-size:24px}.stat{display:inline-block;min-width:31%;margin:0 1% 10px;padding:11px;border-radius:18px}.stat b{font-size:22px}.layout{display:block}.panel{position:sticky;top:0;z-index:10;margin:-12px -12px 12px;border-radius:0 0 22px 22px;padding:12px}.tabs{display:flex;overflow:auto;padding-bottom:6px}.tab{white-space:nowrap;text-align:center;padding:10px 12px}.filters{grid-template-columns:1fr;margin-top:8px}.main{border-radius:22px;padding:14px}.toolbar button{flex:1;padding:11px 10px}.study-card{min-height:330px;padding:16px}.question-title{font-size:22px}.grid{grid-template-columns:1fr}.cloze-line{font-size:18px}.hide-mobile{display:none!important}
+</style>
+</head>
+<body>
+<div class="app mobile">
+  <section class="hero">
+    <div class="title">
+      <h1>AI 简答题复习备考工具（在线版·手机版）</h1>
+      <p>固定 6 道历年真题，适合手机碎片复习。</p>
+      <p class="hint" style="color:rgba(255,255,255,.9);margin-top:8px">功能：题卡抽背、自评熟练度、关键词检测、要点填空、模拟测验、错题复习。</p>
+    </div>
+    <div class="stat"><b id="total">0</b>道题</div>
+    <div class="stat"><b id="wrongCount">0</b>不会</div>
+    <div class="stat"><b id="blurCount">0</b>模糊</div>
+  </section>
+  <section class="layout">
+    <aside class="panel">
+      <div class="tabs">
+        <button class="tab" data-mode="card">题卡抽背</button>
+        <button class="tab" data-mode="write">默写检测</button>
+        <button class="tab" data-mode="cloze">要点填空</button>
+        <button class="tab" data-mode="exam">模拟测验</button>
+        <button class="tab" data-mode="wrong">错题复习</button>
+        <button class="tab" data-mode="list">题库总览</button>
+      </div>
+      <div class="filters"><label>主题<select id="topic"></select></label></div>
+    </aside>
+    <main class="main">
+      <section data-view="card"><div id="cardBox" class="study-card"></div><div class="toolbar"><button onclick="showAns=!showAns;renderCard()">显示/隐藏答案</button><button class="secondary" onclick="next(1)">下一题</button><button class="ghost" onclick="randomOne()">随机抽题</button><button class="ghost" onclick="setStatus(current().id,'记住了')">记住了</button><button class="secondary" onclick="setStatus(current().id,'模糊')">模糊</button><button class="danger" onclick="setStatus(current().id,'不会')">不会</button></div></section>
+      <section data-view="write" class="hidden"><div id="writeArea"></div></section>
+      <section data-view="cloze" class="hidden"><div id="clozeArea"></div></section>
+      <section data-view="exam" class="hidden"><div id="examArea"></div></section>
+      <section data-view="wrong" class="hidden"><h2>错题复习</h2><p class="hint">这里会自动收集“模糊”和“不会”的题。</p><div id="wrongList" class="grid"></div></section>
+      <section data-view="list" class="hidden"><h2>题库总览</h2><p class="hint">关键词检测采用“命中核心词”的方式，只做复习辅助，不等同于正式阅卷。</p><div id="listArea"></div></section>
+    </main>
+  </section>
+  <div class="foot">根据上传的历年真题文档制作。熟练度记录保存在当前浏览器中。</div>
+</div>
+<script>
+const QS = [{"id": "q1", "topic": "AI 政策比较", "question": "对比美国与欧盟 AI 政策的核心差异，并分析其成因。", "answer": "美国：市场导向，鼓励创新，监管宽松，如“星际之门”计划。欧盟：严格风险分级，强调权利保护，如《AI 法案》禁止社会评分。成因：美国重视技术领先与商业利益；欧盟侧重公民权利与风险防控，受 GDPR 传统影响。", "keywords": ["市场导向", "鼓励创新", "监管宽松", "风险分级", "权利保护", "AI 法案", "社会评分", "技术领先", "商业利益", "GDPR"], "cloze": "美国 AI 政策偏向【市场导向】和【鼓励创新】，监管相对【宽松】；欧盟强调【风险分级】和【权利保护】，受【GDPR】传统影响。"}, {"id": "q2", "topic": "生成式 AI 合规", "question": "列举生成式 AI 服务的两大合规风险，并说明《生成式 AI 服务管理暂行办法》如何应对。", "answer": "风险一是虚假信息传播，《办法》要求对生成内容标识来源。风险二是侵犯数据隐私，《办法》规定训练数据需合法获取，涉及个人信息须获得授权。", "keywords": ["虚假信息", "标识来源", "数据隐私", "训练数据", "合法获取", "个人信息", "授权", "生成内容"], "cloze": "两大合规风险包括【虚假信息】传播和侵犯【数据隐私】。《办法》要求对【生成内容】标识来源，训练数据需【合法获取】，涉及【个人信息】须获【授权】。"}, {"id": "q3", "topic": "人脸识别", "question": "简述人脸识别技术的四个关键步骤及其应用场景。", "answer": "四个关键步骤包括：图像采集，即摄像头捕捉人脸图像，如手机解锁；人脸检测，即定位人脸位置，如门禁系统；特征提取，即提取眼睛、鼻子等特征，生成生物“密码”；特征匹配，即与数据库比对，如安防追踪嫌疑人。", "keywords": ["图像采集", "人脸检测", "特征提取", "特征匹配", "手机解锁", "门禁系统", "数据库比对", "安防追踪"], "cloze": "人脸识别四步是【图像采集】、【人脸检测】、【特征提取】、【特征匹配】。应用场景可包括【手机解锁】、【门禁系统】和【安防追踪】。"}, {"id": "q4", "topic": "AI 助教", "question": "AI 助教如何通过课堂行为分析推动个性化教育？结合实例说明。", "answer": "AI 助教利用摄像头或传感器捕捉学生课堂行为数据，如注意力、参与度。例如，系统识别到学生 A 频繁打哈欠，说明注意力分散，可自动通知教师调整教学节奏；检测到学生 B 积极互动，则推送进阶问题。教师据此定制教学策略，实现因材施教。", "keywords": ["摄像头", "传感器", "课堂行为数据", "注意力", "参与度", "调整教学节奏", "进阶问题", "定制教学策略", "因材施教"], "cloze": "AI 助教通过【摄像头】或【传感器】捕捉【课堂行为数据】，分析学生【注意力】和【参与度】，帮助教师【调整教学节奏】、推送【进阶问题】，实现【因材施教】。"}, {"id": "q5", "topic": "机器学习类型", "question": "简述有监督学习与无监督学习的区别，并各举一个应用实例。", "answer": "有监督学习使用带标签的数据训练模型，目标是预测输出，例如垃圾邮件过滤，输入邮件特征，输出是否为垃圾邮件。无监督学习使用无标签数据，目标是发现数据内在结构，例如客户分群，根据购买行为将客户聚类，没有预定义类别。", "keywords": ["有监督学习", "带标签", "预测输出", "垃圾邮件过滤", "无监督学习", "无标签", "内在结构", "客户分群", "聚类"], "cloze": "有监督学习使用【带标签】数据，目标是【预测输出】，例子是【垃圾邮件过滤】；无监督学习使用【无标签】数据，目标是发现【内在结构】，例子是【客户分群】或【聚类】。"}, {"id": "q6", "topic": "推荐系统", "question": "说明推荐系统中协同过滤与基于内容推荐的差异，并各举一例。", "answer": "协同过滤基于用户行为相似度推荐，例如喜欢科幻电影的用户 A 和 B，A 新看的电影可以推荐给 B。基于内容推荐则基于物品特征匹配，例如用户常看科技新闻，就推荐其他科技类文章。差异在于协同过滤依赖用户行为数据，基于内容推荐依赖物品特征分析。", "keywords": ["协同过滤", "用户行为", "相似度", "科幻电影", "基于内容推荐", "物品特征", "科技新闻", "行为数据", "特征分析"], "cloze": "【协同过滤】依赖用户【行为数据】和相似度；【基于内容推荐】依赖【物品特征】分析。前者例子是相似用户之间推荐电影，后者例子是根据常看【科技新闻】推荐同类文章。"}];
+const $ = s => document.querySelector(s);
+let mode='card', idx=0, showAns=false, examItems=[];
+const storeKey='ai_short_answer_review_v1';
+function getStore(){try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){return {}}}
+function saveStore(v){localStorage.setItem(storeKey,JSON.stringify(v));renderStats();}
+function getStatus(id){return getStore()[id]?.status||'未复习'}
+function setStatus(id,status){let s=getStore();s[id]={...(s[id]||{}),status,last:Date.now()};saveStore(s);render();}
+function addWrong(id){setStatus(id,'不会');}
+function removeWrong(id){let s=getStore();if(s[id])s[id].status='记住了';saveStore(s);renderWrong();}
+function pool(){let t=$('#topic').value;return QS.filter(q=>t==='all'||q.topic===t)}
+function current(){let p=pool();if(idx>=p.length)idx=0;return p[idx]||QS[0]}
+function renderStats(){let s=getStore();$('#total').textContent=QS.length;$('#wrongCount').textContent=QS.filter(q=>getStatus(q.id)==='不会').length;$('#blurCount').textContent=QS.filter(q=>getStatus(q.id)==='模糊').length;}
+function setMode(m){mode=m;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));document.querySelectorAll('[data-view]').forEach(v=>v.classList.add('hidden'));$(`[data-view="${m}"]`).classList.remove('hidden');render();}
+function render(){if(mode==='card')renderCard();if(mode==='write')renderWrite();if(mode==='cloze')renderCloze();if(mode==='exam')renderExamHome();if(mode==='wrong')renderWrong();if(mode==='list')renderList();renderStats();}
+function next(step=1){idx=(idx+step+pool().length)%pool().length;showAns=false;render();}
+function randomOne(){let p=pool();idx=Math.floor(Math.random()*p.length);showAns=false;render();}
+function statusBadge(q){let st=getStatus(q.id);let cls=st==='记住了'?'ok':st==='不会'?'bad':st==='模糊'?'warn':'';return `<span class="badge ${cls}">${st}</span>`}
+function renderCard(){let q=current();$('#cardBox').innerHTML=`<div><span class="badge">${q.topic}</span> ${statusBadge(q)}<div class="question-title">${q.question}</div>${showAns?`<div class="answer-box">${q.answer}</div>`:`<p class="hint">先自己口头回答，再点“显示答案”对照要点。</p>`}</div>`;}
+function norm(t){return (t||'').toLowerCase().replace(/\s+/g,'').replace(/[，。、“”‘’；：,.!?;:"']/g,'')}
+function analyze(text,q){let n=norm(text);let hits=q.keywords.filter(k=>n.includes(norm(k)));let miss=q.keywords.filter(k=>!n.includes(norm(k)));let rate=hits.length/q.keywords.length;return {hits,miss,rate}}
+function renderWrite(){let q=current();$('#writeArea').innerHTML=`<span class="badge">${q.topic}</span> ${statusBadge(q)}<div class="question-title">${q.question}</div><textarea id="myAnswer" placeholder="在这里写自己的答案。写完后点“检查关键词”。"></textarea><div class="toolbar"><button onclick="checkWrite()">检查关键词</button><button class="secondary" onclick="showStandard()">看标准答案</button><button class="ghost" onclick="next(1)">下一题</button></div><div id="writeResult"></div>`;}
+function checkWrite(){let q=current();let text=$('#myAnswer').value;let a=analyze(text,q);let cls=a.rate>=.7?'ok':a.rate>=.4?'mid':'bad';let suggestion=a.rate>=.7?'基本覆盖核心要点，可以尝试压缩成更顺的答题语言。':a.rate>=.4?'有部分要点，但还需要补充关键词。':'要点缺失较多，建议先看答案再背一遍。';if(a.rate>=.7)setStatus(q.id,'记住了');else if(a.rate>=.4)setStatus(q.id,'模糊');else setStatus(q.id,'不会');$('#writeResult').innerHTML=`<div class="result ${cls}"><b>命中 ${a.hits.length}/${q.keywords.length} 个关键词。</b><br>${suggestion}</div><div class="chips">${q.keywords.map(k=>`<span class="chip ${a.hits.includes(k)?'hit':'miss'}">${a.hits.includes(k)?'✓':'缺'} ${k}</span>`).join('')}</div>`;}
+function showStandard(){let q=current();$('#writeResult').innerHTML=`<div class="answer-box"><b>参考答案：</b><br>${q.answer}</div><div class="chips">${q.keywords.map(k=>`<span class="chip">${k}</span>`).join('')}</div>`;}
+function clozeParts(q){let s=q.cloze;let ans=[];s=s.replace(/【([^】]+)】/g,(m,a)=>{ans.push(a);return `<input class="cloze-input" data-answer="${a}" placeholder="填空">`});return {html:s,ans}}
+function renderCloze(){let q=current();let c=clozeParts(q);$('#clozeArea').innerHTML=`<span class="badge">${q.topic}</span> ${statusBadge(q)}<div class="question-title">${q.question}</div><div class="answer-box cloze-line">${c.html}</div><div class="toolbar"><button onclick="checkCloze()">检查填空</button><button class="secondary" onclick="fillCloze()">显示答案</button><button class="ghost" onclick="next(1)">下一题</button></div><div id="clozeResult"></div>`;}
+function checkCloze(){let inputs=[...document.querySelectorAll('.cloze-input')];let ok=0;inputs.forEach(i=>{let good=norm(i.value)===norm(i.dataset.answer);i.style.borderColor=good?'#16a34a':'#dc2626';if(good)ok++});let rate=ok/inputs.length;let q=current();if(rate===1)setStatus(q.id,'记住了');else if(rate>=.5)setStatus(q.id,'模糊');else setStatus(q.id,'不会');$('#clozeResult').innerHTML=`<div class="result ${rate===1?'ok':rate>=.5?'mid':'bad'}">填对 ${ok}/${inputs.length} 个。</div>`;}
+function fillCloze(){document.querySelectorAll('.cloze-input').forEach(i=>i.value=i.dataset.answer)}
+function renderExamHome(){if(!examItems.length){$('#examArea').innerHTML=`<p class="hint">模拟测验会抽取全部 6 道题。你先作答，提交后再看关键词命中情况和参考答案。</p><button onclick="startExam()">开始 6 题模拟</button>`;return}renderExam();}
+function startExam(){examItems=[...QS].sort(()=>Math.random()-.5);renderExam();}
+function renderExam(){let html=examItems.map((q,i)=>`<div class="exam-item"><span class="badge">${q.topic}</span><h3>${i+1}. ${q.question}</h3><textarea id="exam_${q.id}" placeholder="写答案"></textarea></div>`).join('');$('#examArea').innerHTML=`${html}<div class="toolbar"><button onclick="submitExam()">提交并检查</button><button class="ghost" onclick="examItems=[];renderExamHome()">重新开始</button></div><div id="examResult"></div>`;}
+function submitExam(){let rows=examItems.map(q=>{let txt=$(`#exam_${q.id}`).value;let a=analyze(txt,q);if(a.rate>=.7)setStatus(q.id,'记住了');else if(a.rate>=.4)setStatus(q.id,'模糊');else setStatus(q.id,'不会');return {q,a}});let avg=Math.round(rows.reduce((s,r)=>s+r.a.rate,0)/rows.length*100);$('#examResult').innerHTML=`<div class="result ${avg>=70?'ok':avg>=40?'mid':'bad'}"><b>整体关键词覆盖率：${avg}%</b></div>`+rows.map((r,i)=>`<div class="exam-item"><b>${i+1}. ${r.q.topic}</b><p>命中 ${r.a.hits.length}/${r.q.keywords.length}：${r.a.hits.join('、')||'无'}</p><p class="hint">缺少：${r.a.miss.join('、')||'无'}</p><div class="answer-box">${r.q.answer}</div></div>`).join('');}
+function renderWrong(){let arr=QS.filter(q=>getStatus(q.id)==='不会'||getStatus(q.id)==='模糊');$('#wrongList').innerHTML=arr.length?arr.map(q=>`<div class="mini"><b>${q.topic}</b> ${statusBadge(q)}<small>${q.question}</small><div class="toolbar"><button class="secondary" onclick="idx=QS.findIndex(x=>x.id==='${q.id}');setMode('write')">去默写</button><button class="ghost" onclick="removeWrong('${q.id}')">标为记住</button></div></div>`).join(''):`<p class="hint">目前没有“模糊”或“不会”的题。做关键词检测或填空后会自动更新这里。</p>`;}
+function renderList(){let rows=QS.map(q=>`<tr><td>${q.topic}<br>${statusBadge(q)}</td><td>${q.question}</td><td>${q.keywords.join('、')}</td></tr>`).join('');$('#listArea').innerHTML=`<table><thead><tr><th>主题</th><th>问题</th><th>关键词</th></tr></thead><tbody>${rows}</tbody></table>`;}
+function init(){let topics=['all',...new Set(QS.map(q=>q.topic))];$('#topic').innerHTML=topics.map(t=>`<option value="${t}">${t==='all'?'全部主题':t}</option>`).join('');document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$('#topic').onchange=()=>{idx=0;showAns=false;examItems=[];render()};renderStats();setMode('card');}
+window.addEventListener('load',init);
+</script>
+</body>
+</html>
