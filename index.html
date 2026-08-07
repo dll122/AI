@@ -1,5 +1,661 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 简答题复习备考工具在线版</title>
-<style>body{margin:0;background:linear-gradient(135deg,#eef2ff,#ecfeff);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;color:#1f2937}.box{max-width:820px;margin:auto;padding:24px}.card{margin-top:8vh;background:#fff;border-radius:28px;padding:30px;box-shadow:0 22px 60px rgba(79,70,229,.18)}h1{margin:0 0 12px}.hint{color:#667085;line-height:1.7}.links{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}a{display:block;text-align:center;text-decoration:none;color:#fff;background:#4f46e5;border-radius:18px;padding:18px;font-weight:900}a:nth-child(2){background:#0891b2}@media(max-width:640px){.box{padding:14px}.card{padding:22px}.links{grid-template-columns:1fr}}</style>
-<script>if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){location.replace('mobile.html')}</script></head>
-<body><div class="box"><div class="card"><h1>AI 简答题复习备考工具在线版</h1><p class="hint">固定 6 道历年真题，包含题卡抽背、默写检测、要点填空、模拟测验和错题复习。手机会自动跳转到手机版。</p><div class="links"><a href="desktop.html">打开电脑版</a><a href="mobile.html">打开手机版</a></div><p class="hint">提示：熟练度和错题记录保存在当前浏览器中。</p></div></div></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="全网机票比价 —— 一次搜索，携程、去哪儿、飞猪、Google Flights、Skyscanner、Kiwi 一键比价，手机电脑通用。">
+<title>飞比 · 全网机票比价</title>
+<style>
+:root{
+  --bg:#f4f6fb; --bg2:#eef2ff; --card:#ffffff; --ink:#1f2937; --sub:#667085;
+  --line:#e6e8f0; --brand:#4f46e5; --brand2:#0891b2; --accent:#f59e0b;
+  --good:#059669; --goodbg:#ecfdf5; --chip:#f1f3f9; --shadow:0 18px 44px rgba(79,70,229,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1020; --bg2:#0e1530; --card:#151c34; --ink:#e7eaf3; --sub:#9aa4c0;
+    --line:#26304f; --brand:#818cf8; --brand2:#22d3ee; --accent:#fbbf24;
+    --good:#34d399; --goodbg:#0f2a22; --chip:#1c2340; --shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1020; --bg2:#0e1530; --card:#151c34; --ink:#e7eaf3; --sub:#9aa4c0;
+  --line:#26304f; --brand:#818cf8; --brand2:#22d3ee; --accent:#fbbf24;
+  --good:#34d399; --goodbg:#0f2a22; --chip:#1c2340; --shadow:0 18px 44px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:linear-gradient(160deg,var(--bg),var(--bg2));min-height:100vh;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif;
+  -webkit-tap-highlight-color:transparent;line-height:1.5;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 2px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:var(--shadow);font-size:20px}
+.brand small{display:block;font-weight:600;font-size:11px;color:var(--sub);letter-spacing:.08em}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;
+  width:40px;height:40px;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.iconbtn:active{transform:scale(.94)}
+
+/* search card */
+.searchcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:12px;box-shadow:var(--shadow)}
+.seg{display:inline-flex;background:var(--chip);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--sub);font-weight:800;padding:8px 16px;border-radius:10px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--card);color:var(--brand);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.route{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;margin-top:14px}
+.field{position:relative}
+.field label{display:block;font-size:12px;color:var(--sub);font-weight:700;margin:0 0 6px 2px}
+.field input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:14px;padding:14px 12px;font-size:16px;font-weight:700;outline:none}
+.field input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+.field .code{position:absolute;right:12px;top:37px;font-size:12px;font-weight:900;color:var(--brand);pointer-events:none}
+.swap{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  color:var(--brand);font-size:18px;cursor:pointer;margin-bottom:3px;flex:0 0 auto}
+.swap:active{transform:rotate(180deg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.grid2 .field input,.selfield select{width:100%}
+.selfield{position:relative}
+.selfield label{display:block;font-size:12px;color:var(--sub);font-weight:700;margin:0 0 6px 2px}
+.selfield select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;
+  padding:14px 12px;font-size:16px;font-weight:700;outline:none;-webkit-appearance:none;appearance:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chk{display:inline-flex;align-items:center;gap:7px;background:var(--chip);border:1px solid transparent;
+  padding:9px 13px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer;color:var(--sub)}
+.chk input{accent-color:var(--brand);width:16px;height:16px}
+.chk.on{color:var(--brand);border-color:var(--brand);background:transparent}
+.gobtn{margin-top:14px;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));cursor:pointer;box-shadow:var(--shadow)}
+.gobtn:active{transform:translateY(1px)}
+
+/* autocomplete */
+.ac{position:absolute;left:0;right:0;top:70px;z-index:40;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;box-shadow:var(--shadow);max-height:280px;overflow:auto;display:none}
+.ac.show{display:block}
+.ac div{padding:11px 13px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}
+.ac div:last-child{border-bottom:0}
+.ac div:hover,.ac div.hl{background:var(--chip)}
+.ac .nm{font-weight:800}
+.ac .meta{font-size:12px;color:var(--sub)}
+.ac .cd{font-weight:900;color:var(--brand);font-size:13px}
+
+.recent{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.recent .r{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;
+  font-weight:700;cursor:pointer;color:var(--sub);display:inline-flex;align-items:center;gap:6px}
+.recent .r b{color:var(--ink)}
+
+/* platform quick links */
+section{margin-top:18px}
+.h{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+.h h2{font-size:16px;margin:0}
+.h .note{font-size:12px;color:var(--sub)}
+.plat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.plat a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;
+  display:flex;align-items:center;gap:11px;font-weight:800;transition:.15s;box-shadow:0 6px 16px rgba(0,0,0,.05)}
+.plat a:hover{transform:translateY(-2px);border-color:var(--brand)}
+.plat .pi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:16px;font-weight:900;flex:0 0 auto}
+.plat .pt small{display:block;font-size:11px;color:var(--sub);font-weight:600}
+.tip{margin-top:10px;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--sub);line-height:1.6}
+.tip b{color:var(--brand)}
+
+/* results */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.toolbar .sortbtn{background:var(--card);border:1px solid var(--line);color:var(--sub);border-radius:11px;
+  padding:8px 12px;font-weight:800;font-size:13px;cursor:pointer}
+.toolbar .sortbtn.on{color:var(--brand);border-color:var(--brand)}
+.disc{background:var(--goodbg);border:1px dashed var(--good);color:var(--good);border-radius:12px;
+  padding:10px 12px;font-size:12.5px;font-weight:700;margin-bottom:12px;display:flex;gap:8px;align-items:flex-start}
+.flist{display:flex;flex-direction:column;gap:12px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 6px 16px rgba(0,0,0,.05)}
+.frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.airline{display:flex;align-items:center;gap:9px;min-width:120px}
+.alogo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:13px;flex:0 0 auto}
+.airline b{font-size:14px}
+.airline small{display:block;color:var(--sub);font-size:11px}
+.times{display:flex;align-items:center;gap:12px;flex:1;min-width:220px}
+.tt{text-align:center}
+.tt b{font-size:19px;display:block}
+.tt small{color:var(--sub);font-size:11px}
+.path{flex:1;text-align:center;color:var(--sub);font-size:11px;position:relative;min-width:80px}
+.path .bar{height:2px;background:var(--line);margin:6px 0;position:relative}
+.path .bar:after{content:"✈";position:absolute;right:-2px;top:-9px;font-size:12px;color:var(--brand)}
+.stops{color:var(--accent);font-weight:800}
+.stops.direct{color:var(--good)}
+.priceend{text-align:right;min-width:120px}
+.priceend .best{font-size:11px;color:var(--good);font-weight:800}
+.priceend .p{font-size:24px;font-weight:900;color:var(--brand)}
+.priceend .p small{font-size:13px}
+.priceend .via{font-size:11px;color:var(--sub)}
+.expand{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+.fcard.open .expand{display:grid}
+.pcell{border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;text-decoration:none;font-weight:800}
+.pcell.cheap{border-color:var(--good);background:var(--goodbg)}
+.pcell .pv{color:var(--brand)}
+.pcell small{color:var(--sub);font-weight:700}
+.morebtn{margin-top:10px;background:transparent;border:0;color:var(--brand);font-weight:800;cursor:pointer;font-size:13px}
+
+.empty{text-align:center;color:var(--sub);padding:50px 20px}
+.empty .big{font-size:48px}
+footer{color:var(--sub);font-size:12px;text-align:center;padding:26px 12px 40px;line-height:1.8}
+footer a{color:var(--brand);font-weight:700;text-decoration:none}
+.hidden{display:none!important}
+
+@media(max-width:640px){
+  .wrap{padding:12px}
+  .route{grid-template-columns:1fr;gap:10px}
+  .swap{transform:rotate(90deg);margin:2px auto;width:40px;height:40px}
+  .swap:active{transform:rotate(270deg)}
+  .priceend{min-width:auto;text-align:right;margin-left:auto}
+  .times{min-width:100%;order:3}
+  .frow{gap:10px}
+  .brand{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">✈</div>
+      <div>飞比 FeiBi<small>全网机票比价 · 手机电脑通用</small></div>
+    </div>
+    <button class="iconbtn" id="themeBtn" title="切换深色/浅色">🌓</button>
+  </header>
+
+  <!-- SEARCH -->
+  <div class="searchcard">
+    <div class="seg" id="tripSeg">
+      <button data-trip="oneway" class="on">单程</button>
+      <button data-trip="round">往返</button>
+    </div>
+
+    <div class="route">
+      <div class="field">
+        <label>出发地</label>
+        <input id="fromInput" autocomplete="off" placeholder="城市 / 机场 / 三字码" value="北京">
+        <span class="code" id="fromCode">PEK</span>
+        <div class="ac" id="fromAc"></div>
+      </div>
+      <button class="swap" id="swapBtn" title="交换">⇅</button>
+      <div class="field">
+        <label>目的地</label>
+        <input id="toInput" autocomplete="off" placeholder="城市 / 机场 / 三字码" value="上海">
+        <span class="code" id="toCode">SHA</span>
+        <div class="ac" id="toAc"></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label>出发日期</label>
+        <input id="depDate" type="date">
+      </div>
+      <div class="field" id="retWrap">
+        <label>返程日期</label>
+        <input id="retDate" type="date">
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="selfield">
+        <label>舱位</label>
+        <select id="cabin">
+          <option value="eco">经济舱</option>
+          <option value="prem">超级经济舱</option>
+          <option value="biz">商务舱</option>
+          <option value="first">头等舱</option>
+        </select>
+      </div>
+      <div class="selfield">
+        <label>乘客</label>
+        <select id="pax">
+          <option value="1">1 成人</option>
+          <option value="2">2 成人</option>
+          <option value="3">3 成人</option>
+          <option value="4">4 成人</option>
+          <option value="5">5 成人</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="opts">
+      <label class="chk on" id="directChk"><input type="checkbox" id="directCb">仅直飞优先</label>
+    </div>
+
+    <button class="gobtn" id="goBtn">🔍 搜索比价</button>
+
+    <div class="recent" id="recent"></div>
+  </div>
+
+  <!-- PLATFORM DEEP LINKS -->
+  <section id="platSec">
+    <div class="h">
+      <h2>🌐 一键跳转各平台看实时价</h2>
+      <span class="note">在各平台查看真实报价并下单</span>
+    </div>
+    <div class="plat" id="platBox"></div>
+    <div class="tip">💡 若携程等平台弹出「whaleguard / 安全验证」页，是该平台在拦截第三方跳转（风控），并非链接失效。可改用 <b>去哪儿 / Google Flights / Skyscanner</b>（对深链更友好），或在携程 App 内手动搜索同一航线。</div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="resSec">
+    <div class="h">
+      <h2 id="resTitle">比价结果</h2>
+      <span class="note" id="resCount"></span>
+    </div>
+    <div class="disc">
+      <span>ℹ️</span>
+      <span>下方航班与价格为<b>示例演示数据</b>（依据航线距离、舱位、时段、提前天数模拟生成，非实时报价）。真实价格请点上方各平台链接或每个航班的「去购买」跳转查看。</span>
+    </div>
+    <div class="toolbar">
+      <button class="sortbtn on" data-sort="price">价格最低</button>
+      <button class="sortbtn" data-sort="time">耗时最短</button>
+      <button class="sortbtn" data-sort="dep">出发最早</button>
+    </div>
+    <div class="flist" id="flist"></div>
+  </section>
+
+  <footer>
+    飞比 FeiBi · 全网机票比价 · 电脑与手机自适应<br>
+    示例数据仅供体验，实际票价、班次以各航空公司及 OTA 平台为准。<br>
+    搜索记录仅保存在本机浏览器，不会上传。
+  </footer>
+</div>
+
+<script>
+/* ---------- Airport data: code, city, name, country, lat, lon ---------- */
+const AIRPORTS=[
+ ["PEK","北京","北京首都国际机场","中国",40.08,116.58],
+ ["PKX","北京","北京大兴国际机场","中国",39.51,116.41],
+ ["SHA","上海","上海虹桥国际机场","中国",31.20,121.34],
+ ["PVG","上海","上海浦东国际机场","中国",31.14,121.81],
+ ["CAN","广州","广州白云国际机场","中国",23.39,113.30],
+ ["SZX","深圳","深圳宝安国际机场","中国",22.64,113.81],
+ ["CTU","成都","成都天府国际机场","中国",30.31,104.44],
+ ["TFU","成都","成都双流国际机场","中国",30.58,103.95],
+ ["CKG","重庆","重庆江北国际机场","中国",29.72,106.64],
+ ["HGH","杭州","杭州萧山国际机场","中国",30.23,120.43],
+ ["XIY","西安","西安咸阳国际机场","中国",34.44,108.75],
+ ["KMG","昆明","昆明长水国际机场","中国",25.10,102.93],
+ ["NKG","南京","南京禄口国际机场","中国",31.74,118.86],
+ ["WUH","武汉","武汉天河国际机场","中国",30.78,114.21],
+ ["CSX","长沙","长沙黄花国际机场","中国",28.19,113.22],
+ ["XMN","厦门","厦门高崎国际机场","中国",24.54,118.13],
+ ["TAO","青岛","青岛胶东国际机场","中国",36.36,120.09],
+ ["TSN","天津","天津滨海国际机场","中国",39.12,117.35],
+ ["DLC","大连","大连周水子国际机场","中国",38.97,121.54],
+ ["SHE","沈阳","沈阳桃仙国际机场","中国",41.64,123.48],
+ ["HRB","哈尔滨","哈尔滨太平国际机场","中国",45.62,126.25],
+ ["URC","乌鲁木齐","乌鲁木齐地窝堡国际机场","中国",43.91,87.47],
+ ["KWE","贵阳","贵阳龙洞堡国际机场","中国",26.54,106.80],
+ ["NNG","南宁","南宁吴圩国际机场","中国",22.61,108.17],
+ ["FOC","福州","福州长乐国际机场","中国",25.93,119.66],
+ ["HAK","海口","海口美兰国际机场","中国",19.93,110.46],
+ ["SYX","三亚","三亚凤凰国际机场","中国",18.30,109.41],
+ ["LHW","兰州","兰州中川国际机场","中国",36.52,103.62],
+ ["INC","银川","银川河东国际机场","中国",38.32,106.39],
+ ["HET","呼和浩特","呼和浩特白塔国际机场","中国",40.85,111.82],
+ ["TNA","济南","济南遥墙国际机场","中国",36.86,117.22],
+ ["KHN","南昌","南昌昌北国际机场","中国",28.86,115.90],
+ ["HFE","合肥","合肥新桥国际机场","中国",31.98,116.98],
+ ["TYN","太原","太原武宿国际机场","中国",37.75,112.63],
+ ["LXA","拉萨","拉萨贡嘎国际机场","中国",29.30,90.91],
+ ["HKG","香港","香港国际机场","中国香港",22.31,113.91],
+ ["MFM","澳门","澳门国际机场","中国澳门",22.15,113.59],
+ ["TPE","台北","台北桃园国际机场","中国台湾",25.08,121.23],
+ ["HND","东京","东京羽田机场","日本",35.55,139.78],
+ ["NRT","东京","东京成田国际机场","日本",35.76,140.39],
+ ["KIX","大阪","大阪关西国际机场","日本",34.43,135.24],
+ ["ICN","首尔","首尔仁川国际机场","韩国",37.46,126.44],
+ ["BKK","曼谷","曼谷素万那普国际机场","泰国",13.69,100.75],
+ ["DMK","曼谷","曼谷廊曼国际机场","泰国",13.91,100.61],
+ ["SIN","新加坡","新加坡樟宜机场","新加坡",1.36,103.99],
+ ["KUL","吉隆坡","吉隆坡国际机场","马来西亚",2.75,101.71],
+ ["CGK","雅加达","雅加达苏加诺国际机场","印尼",-6.13,106.66],
+ ["MNL","马尼拉","马尼拉尼诺伊国际机场","菲律宾",14.51,121.02],
+ ["SGN","胡志明","胡志明市新山一机场","越南",10.82,106.66],
+ ["DPS","巴厘岛","巴厘岛伍拉莱国际机场","印尼",-8.75,115.17],
+ ["DXB","迪拜","迪拜国际机场","阿联酋",25.25,55.36],
+ ["DOH","多哈","多哈哈马德国际机场","卡塔尔",25.27,51.61],
+ ["DEL","新德里","德里英迪拉甘地机场","印度",28.56,77.10],
+ ["LHR","伦敦","伦敦希思罗机场","英国",51.47,-0.45],
+ ["CDG","巴黎","巴黎戴高乐机场","法国",49.01,2.55],
+ ["FRA","法兰克福","法兰克福机场","德国",50.03,8.57],
+ ["AMS","阿姆斯特丹","阿姆斯特丹史基浦机场","荷兰",52.31,4.76],
+ ["IST","伊斯坦布尔","伊斯坦布尔机场","土耳其",41.28,28.75],
+ ["MOW","莫斯科","莫斯科谢列梅捷沃机场","俄罗斯",55.97,37.41],
+ ["JFK","纽约","纽约肯尼迪国际机场","美国",40.64,-73.78],
+ ["LAX","洛杉矶","洛杉矶国际机场","美国",33.94,-118.41],
+ ["SFO","旧金山","旧金山国际机场","美国",37.62,-122.38],
+ ["SEA","西雅图","西雅图塔科马机场","美国",47.45,-122.31],
+ ["ORD","芝加哥","芝加哥奥黑尔机场","美国",41.97,-87.90],
+ ["YVR","温哥华","温哥华国际机场","加拿大",49.19,-123.18],
+ ["YYZ","多伦多","多伦多皮尔逊机场","加拿大",43.68,-79.61],
+ ["SYD","悉尼","悉尼金斯福德机场","澳大利亚",-33.95,151.18],
+ ["MEL","墨尔本","墨尔本机场","澳大利亚",-37.67,144.84],
+ ["AKL","奥克兰","奥克兰机场","新西兰",-37.01,174.79]
+];
+const BYCODE={}; AIRPORTS.forEach(a=>BYCODE[a[0]]=a);
+
+/* ---------- Airlines ---------- */
+const AIRLINES=[
+ ["CA","中国国际航空","#e11d48"],["MU","中国东方航空","#2563eb"],["CZ","中国南方航空","#0891b2"],
+ ["HU","海南航空","#f59e0b"],["ZH","深圳航空","#dc2626"],["3U","四川航空","#dc2626"],
+ ["MF","厦门航空","#2563eb"],["FM","上海航空","#e11d48"],["9C","春秋航空","#16a34a"],
+ ["HO","吉祥航空","#db2777"],["GS","天津航空","#7c3aed"],["SC","山东航空","#0ea5e9"]
+];
+
+/* ---------- Platforms (deep links) ---------- */
+function ymd(d){return d;} // already yyyy-mm-dd
+function yymmdd(d){return d.replaceAll('-','').slice(2);}
+function platformLinks(f,t,dep,ret,round,cabinKey,paxN){
+  const fc=BYCODE[f], tc=BYCODE[t];
+  const fCity=fc?fc[1]:f, tCity=tc?tc[1]:t;
+  const cabinC={eco:'Y',prem:'Y',biz:'C',first:'F'}[cabinKey]||'Y';
+  const L=[];
+  // 携程（补全标准参数，降低风控概率）
+  const ctCabin=cabinKey==='eco'||cabinKey==='prem'?'y_s':'c_f';
+  L.push(["携程","#2577e3","携","实时报价·可下单",
+    round?`https://flights.ctrip.com/online/list/round-${f.toLowerCase()}-${t.toLowerCase()}?depdate=${dep}_${ret}&cabin=${ctCabin}&adult=${paxN}&child=0&infant=0`
+         :`https://flights.ctrip.com/online/list/oneway-${f.toLowerCase()}-${t.toLowerCase()}?depdate=${dep}&cabin=${ctCabin}&adult=${paxN}&child=0&infant=0`]);
+  // 去哪儿
+  L.push(["去哪儿","#00bcd4","去","比价·全网航班",
+    round?`https://flight.qunar.com/site/interroundtrip_compare.htm?searchDepartureAirport=${encodeURIComponent(fCity)}&searchArrivalAirport=${encodeURIComponent(tCity)}&searchDepartureDate=${dep}&searchReturnDate=${ret}&nextNDays=0&startSearch=true&fromCode=${f}&toCode=${t}`
+         :`https://flight.qunar.com/site/oneway_list.htm?searchDepartureAirport=${encodeURIComponent(fCity)}&searchArrivalAirport=${encodeURIComponent(tCity)}&searchDepartureDate=${dep}&nextNDays=0&startSearch=true&fromCode=${f}&toCode=${t}`]);
+  // 飞猪
+  L.push(["飞猪","#ff6a00","飞","阿里旅行·机票",
+    `https://sjipiao.fliggy.com/flight_search_list.htm?depCity=${encodeURIComponent(fCity)}&arrCity=${encodeURIComponent(tCity)}&depDate=${dep}${round?'&backDate='+ret:''}`]);
+  // 同程
+  L.push(["同程旅行","#2f9cf4","同","机票比价",
+    `https://www.ly.com/flights/itinerary/${round?'roundtrip':'oneway'}/${f}-${t}?date=${dep}${round?'&backDate='+ret:''}`]);
+  // Google Flights
+  L.push(["Google Flights","#4285f4","G","全球元搜索",
+    `https://www.google.com/travel/flights?q=${encodeURIComponent(`flights from ${f} to ${t} on ${dep}${round?' returning '+ret:''}`)}`]);
+  // Skyscanner
+  L.push(["Skyscanner","#0770e3","S","全球比价",
+    `https://www.skyscanner.net/transport/flights/${f}/${t}/${yymmdd(dep)}/${round?yymmdd(ret)+'/':''}?adults=${paxN}&cabinclass=${{eco:'economy',prem:'premiumeconomy',biz:'business',first:'first'}[cabinKey]}`]);
+  // Kiwi
+  L.push(["Kiwi.com","#00a991","K","含低成本航司",
+    `https://www.kiwi.com/en/search/results/${f}/${t}/${dep}${round?'/'+ret:''}`]);
+  // Trip.com (英文站)
+  L.push(["Trip.com","#2681ff","T","携程国际站",
+    round?`https://us.trip.com/flights/${f.toLowerCase()}-to-${t.toLowerCase()}/roundtrip?dcity=${f}&acity=${t}&ddate=${dep}&rdate=${ret}`
+         :`https://us.trip.com/flights/${f.toLowerCase()}-to-${t.toLowerCase()}/oneway?dcity=${f}&acity=${t}&ddate=${dep}`]);
+  return L;
+}
+
+/* ---------- Utils ---------- */
+function toRad(x){return x*Math.PI/180}
+function distKm(a,b){
+  const [ , , , , la1,lo1]=a, [ , , , , la2,lo2]=b;
+  const R=6371,dLa=toRad(la2-la1),dLo=toRad(lo2-lo1);
+  const s=Math.sin(dLa/2)**2+Math.cos(toRad(la1))*Math.cos(toRad(la2))*Math.sin(dLo/2)**2;
+  return 2*R*Math.asin(Math.sqrt(s));
+}
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)}
+function seeded(seed){let x=seed||123456789;return ()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return ((x>>>0)/4294967296)}}
+function fmtTime(mins){mins=((mins%1440)+1440)%1440;const h=Math.floor(mins/60),m=mins%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
+function durTxt(mins){const h=Math.floor(mins/60),m=mins%60;return (h?h+'小时':'')+(m?m+'分':'')||'—'}
+function daysBetween(a,b){return Math.round((new Date(b)-new Date(a))/86400000)}
+
+/* ---------- Generate demo flights ---------- */
+function genFlights(f,t,dep,cabinKey,paxN,directPref){
+  const a=BYCODE[f], b=BYCODE[t];
+  if(!a||!b) return [];
+  const km=Math.max(180,distKm(a,b));
+  const today=new Date().toISOString().slice(0,10);
+  const adv=Math.max(0,daysBetween(today,dep));
+  const seed=hashStr(f+t+dep+cabinKey);
+  const rnd=seeded(seed);
+  const cabinMult={eco:1,prem:1.7,biz:3.1,first:5.2}[cabinKey];
+  // base price ~ per km curve
+  const basePerKm=km<1500?0.75:km<4000?0.55:0.42;
+  const dayFactor=adv<3?1.55:adv<7?1.28:adv<14?1.08:adv<30?0.92:0.85;
+  const n=8;
+  const flights=[];
+  const usedTimes=new Set();
+  for(let i=0;i<n;i++){
+    const al=AIRLINES[Math.floor(rnd()*AIRLINES.length)];
+    let depMin=Math.floor(6*60+rnd()*15*60); depMin=Math.round(depMin/5)*5;
+    while(usedTimes.has(depMin)){depMin=(depMin+37)%1440}
+    usedTimes.add(depMin);
+    // stops
+    const longHaul=km>2500;
+    let stops = directPref ? (rnd()<.72?0:1) : (rnd()<(longHaul?.4:.62)?0:1);
+    const flyMin=Math.round(km/13.3)+35; // ~800km/h
+    const layover= stops? 55+Math.floor(rnd()*90):0;
+    const totalMin=flyMin+layover;
+    const arrMin=depMin+totalMin;
+    // price
+    let price=km*basePerKm*cabinMult*dayFactor;
+    price*= (0.9+rnd()*0.35);
+    if(stops) price*=0.86; // connecting cheaper
+    if(depMin<7*60||depMin>21*60) price*=0.9; // red-eye cheaper
+    price=Math.round(price/10)*10;
+    // per-platform variation
+    const plats=[["携程","ctrip"],["去哪儿","qunar"],["飞猪","fliggy"],["同程","ly"],["Skyscanner","sky"]];
+    const pp=plats.map((p,idx)=>{
+      const v=Math.round(price*(0.965+ (seeded(seed+i*13+idx*7)()*0.09)) /10)*10;
+      return {name:p[0],price:v};
+    });
+    pp.sort((x,y)=>x.price-y.price);
+    flights.push({
+      al, depMin, arrMin, totalMin, stops, price:pp[0].price, plats:pp,
+      no: al[0]+(1000+Math.floor(rnd()*8000))
+    });
+  }
+  return flights;
+}
+
+/* ---------- State & DOM ---------- */
+const $=s=>document.querySelector(s);
+let TRIP='oneway', SORT='price', FROM='PEK', TO='SHA', DIRECT=true;
+let curFlights=[];
+
+function setCabinPax(){}
+function initDates(){
+  const d=new Date(); d.setDate(d.getDate()+7);
+  const r=new Date(); r.setDate(r.getDate()+11);
+  $('#depDate').value=d.toISOString().slice(0,10);
+  $('#retDate').value=r.toISOString().slice(0,10);
+  $('#depDate').min=new Date().toISOString().slice(0,10);
+  $('#retDate').min=$('#depDate').value;
+}
+
+/* ---- autocomplete ---- */
+function matchAirports(q){
+  q=q.trim().toLowerCase();
+  if(!q) return AIRPORTS.slice(0,8);
+  return AIRPORTS.filter(a=>
+    a[0].toLowerCase().includes(q)||a[1].includes(q)||a[2].includes(q)||a[3].includes(q)
+  ).slice(0,12);
+}
+function bindAc(inputId,acId,codeId,setter){
+  const inp=$('#'+inputId), ac=$('#'+acId), code=$('#'+codeId);
+  let hl=-1, list=[];
+  function render(){
+    list=matchAirports(inp.value);
+    ac.innerHTML=list.map((a,i)=>`<div data-i="${i}" class="${i===hl?'hl':''}">
+      <span><span class="nm">${a[1]}</span> <span class="meta">${a[2]}</span></span>
+      <span class="cd">${a[0]}</span></div>`).join('');
+    ac.classList.toggle('show',list.length>0);
+  }
+  function pick(a){
+    inp.value=a[1]; code.textContent=a[0]; setter(a[0]);
+    ac.classList.remove('show'); hl=-1;
+  }
+  inp.addEventListener('focus',()=>{render();});
+  inp.addEventListener('input',()=>{hl=-1;render(); const m=AIRPORTS.find(a=>a[0].toLowerCase()===inp.value.trim().toLowerCase()); if(m){code.textContent=m[0];setter(m[0]);}});
+  inp.addEventListener('keydown',e=>{
+    if(!ac.classList.contains('show'))return;
+    if(e.key==='ArrowDown'){hl=Math.min(hl+1,list.length-1);render();e.preventDefault();}
+    else if(e.key==='ArrowUp'){hl=Math.max(hl-1,0);render();e.preventDefault();}
+    else if(e.key==='Enter'){if(list[hl])pick(list[hl]);else if(list[0])pick(list[0]);e.preventDefault();}
+    else if(e.key==='Escape'){ac.classList.remove('show');}
+  });
+  ac.addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d)pick(list[+d.dataset.i]);});
+  inp.addEventListener('blur',()=>setTimeout(()=>ac.classList.remove('show'),150));
+}
+
+/* ---- render platform links ---- */
+function renderPlatforms(){
+  const dep=$('#depDate').value, ret=$('#retDate').value;
+  const round=TRIP==='round';
+  const cabin=$('#cabin').value, pax=$('#pax').value;
+  const links=platformLinks(FROM,TO,dep,ret,round,cabin,pax);
+  $('#platBox').innerHTML=links.map(l=>`
+    <a href="${l[4]}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+      <span class="pi" style="background:${l[1]}">${l[2]}</span>
+      <span class="pt">${l[0]}<small>${l[3]}</small></span>
+    </a>`).join('');
+}
+
+/* ---- render results ---- */
+function sortFlights(list){
+  const c=[...list];
+  if(SORT==='price')c.sort((a,b)=>a.price-b.price);
+  else if(SORT==='time')c.sort((a,b)=>a.totalMin-b.totalMin);
+  else c.sort((a,b)=>a.depMin-b.depMin);
+  return c;
+}
+function renderResults(){
+  const a=BYCODE[FROM], b=BYCODE[TO];
+  $('#resTitle').textContent=`${a?a[1]:FROM} → ${b?b[1]:TO} 比价结果`;
+  const list=sortFlights(curFlights);
+  const cheapest=Math.min(...curFlights.map(f=>f.price));
+  $('#resCount').textContent=`共 ${list.length} 个航班 · 最低 ¥${cheapest}`;
+  if(!list.length){$('#flist').innerHTML=`<div class="empty"><div class="big">🔍</div>请输入有效的出发地和目的地后搜索</div>`;return;}
+  const round=TRIP==='round';
+  $('#flist').innerHTML=list.map((f,idx)=>{
+    const dep=$('#depDate').value, ret=$('#retDate').value, cabin=$('#cabin').value, pax=$('#pax').value;
+    const links=platformLinks(FROM,TO,dep,ret,round,cabin,pax);
+    const linkByName={}; links.forEach(l=>linkByName[l[0]]=l[4]);
+    const stopTxt=f.stops?`${f.stops} 次中转`:'直飞';
+    const isBest=f.price===cheapest;
+    const cells=f.plats.map((p,i)=>{
+      const url=linkByName[p.name]||linkByName['携程'];
+      return `<a class="pcell ${i===0?'cheap':''}" href="${url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+        <small>${p.name}${i===0?' ·最低':''}</small><span class="pv">¥${p.price}</span></a>`;
+    }).join('');
+    return `<div class="fcard" id="fc${idx}">
+      <div class="frow">
+        <div class="airline">
+          <span class="alogo" style="background:${f.al[2]}">${f.al[0]}</span>
+          <span><b>${f.al[1]}</b><small>${f.no}</small></span>
+        </div>
+        <div class="times">
+          <div class="tt"><b>${fmtTime(f.depMin)}</b><small>${a?a[0]:FROM}</small></div>
+          <div class="path"><span class="${f.stops?'stops':'stops direct'}">${stopTxt}</span><div class="bar"></div>${durTxt(f.totalMin)}</div>
+          <div class="tt"><b>${fmtTime(f.arrMin)}</b><small>${b?b[0]:TO}${f.arrMin>=1440?' +1':''}</small></div>
+        </div>
+        <div class="priceend">
+          ${isBest?'<div class="best">★ 全场最低</div>':''}
+          <div class="p"><small>¥</small>${f.price}</div>
+          <div class="via">${f.plats[0].name}起 · ${round?'往返':'单程'}</div>
+        </div>
+      </div>
+      <button class="morebtn" data-fc="${idx}">展开 ${f.plats.length} 家平台报价 ▾</button>
+      <div class="expand">${cells}</div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.morebtn').forEach(btn=>{
+    btn.onclick=()=>{const c=$('#fc'+btn.dataset.fc);c.classList.toggle('open');
+      btn.textContent=c.classList.contains('open')?'收起报价 ▴':`展开 ${curFlights[0].plats.length} 家平台报价 ▾`;};
+  });
+}
+
+/* ---- recent searches ---- */
+function loadRecent(){
+  let r=[]; try{r=JSON.parse(localStorage.getItem('feibi_recent')||'[]')}catch(e){}
+  const box=$('#recent');
+  if(!r.length){box.innerHTML='';return;}
+  box.innerHTML='<span style="color:var(--sub);font-size:12px;font-weight:700;align-self:center">最近：</span>'+
+    r.slice(0,6).map((x,i)=>`<span class="r" data-i="${i}"><b>${x.fn}</b>→<b>${x.tn}</b> ${x.d.slice(5)}</span>`).join('');
+  box.querySelectorAll('.r').forEach(el=>el.onclick=()=>{
+    const x=r[+el.dataset.i];
+    FROM=x.f;TO=x.t;$('#fromInput').value=x.fn;$('#toInput').value=x.tn;
+    $('#fromCode').textContent=x.f;$('#toCode').textContent=x.t;$('#depDate').value=x.d;
+    doSearch();
+  });
+}
+function saveRecent(){
+  let r=[]; try{r=JSON.parse(localStorage.getItem('feibi_recent')||'[]')}catch(e){}
+  const a=BYCODE[FROM],b=BYCODE[TO];
+  const item={f:FROM,t:TO,fn:a?a[1]:FROM,tn:b?b[1]:TO,d:$('#depDate').value};
+  r=r.filter(x=>!(x.f===item.f&&x.t===item.t&&x.d===item.d));
+  r.unshift(item); r=r.slice(0,8);
+  localStorage.setItem('feibi_recent',JSON.stringify(r));
+  loadRecent();
+}
+
+/* ---- main search ---- */
+function doSearch(){
+  const dep=$('#depDate').value;
+  if(!BYCODE[FROM]||!BYCODE[TO]){alert('请从下拉列表选择有效的出发地和目的地');return;}
+  if(FROM===TO){alert('出发地和目的地不能相同');return;}
+  if(!dep){alert('请选择出发日期');return;}
+  if(TRIP==='round'){
+    const ret=$('#retDate').value;
+    if(!ret||new Date(ret)<new Date(dep)){alert('返程日期需晚于出发日期');return;}
+  }
+  curFlights=genFlights(FROM,TO,dep,$('#cabin').value,+$('#pax').value,DIRECT);
+  renderPlatforms();
+  renderResults();
+  saveRecent();
+  $('#resSec').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- events ---------- */
+$('#tripSeg').addEventListener('click',e=>{
+  const b=e.target.closest('[data-trip]'); if(!b)return;
+  TRIP=b.dataset.trip;
+  $('#tripSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#retWrap').classList.toggle('hidden',TRIP==='oneway');
+});
+$('#swapBtn').onclick=()=>{
+  [FROM,TO]=[TO,FROM];
+  const fi=$('#fromInput').value, ti=$('#toInput').value;
+  $('#fromInput').value=ti; $('#toInput').value=fi;
+  $('#fromCode').textContent=FROM; $('#toCode').textContent=TO;
+};
+$('#directChk').onclick=e=>{
+  if(e.target.tagName!=='INPUT'){$('#directCb').checked=!$('#directCb').checked;}
+  DIRECT=$('#directCb').checked;
+  $('#directChk').classList.toggle('on',DIRECT);
+};
+$('#directCb').checked=true;
+document.querySelectorAll('.sortbtn').forEach(b=>b.onclick=()=>{
+  SORT=b.dataset.sort;
+  document.querySelectorAll('.sortbtn').forEach(x=>x.classList.toggle('on',x===b));
+  if(curFlights.length)renderResults();
+});
+$('#goBtn').onclick=doSearch;
+$('#depDate').addEventListener('change',()=>{$('#retDate').min=$('#depDate').value;});
+
+/* theme toggle */
+(function(){
+  const saved=localStorage.getItem('feibi_theme');
+  if(saved)document.documentElement.setAttribute('data-theme',saved);
+  $('#themeBtn').onclick=()=>{
+    const cur=document.documentElement.getAttribute('data-theme');
+    const next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    localStorage.setItem('feibi_theme',next);
+  };
+})();
+
+/* init */
+bindAc('fromInput','fromAc','fromCode',v=>FROM=v);
+bindAc('toInput','toAc','toCode',v=>TO=v);
+$('#retWrap').classList.add('hidden'); // 默认单程，隐藏返程日期
+initDates();
+loadRecent();
+doSearch();
+</script>
+</body>
+</html>
